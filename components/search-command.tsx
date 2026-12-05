@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, Search } from "lucide-react";
+import { BrainCircuit, FileText, Search, Share2, Sparkles } from "lucide-react";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 
@@ -14,7 +14,16 @@ const SUGGESTED_SLUGS = [
   "/docs/app-monetization/how-to-make-money-from-apps",
   "/docs/firebase/authentication",
   "/docs/play-store/app-publishing",
+  "/ai/ai-fundamentals/getting-started",
+  "/digital-marketing/seo/seo-fundamentals",
 ];
+
+function resultIcon(url: string) {
+  if (url.startsWith("/study-ai/")) return Sparkles;
+  if (url.startsWith("/ai/")) return BrainCircuit;
+  if (url.startsWith("/digital-marketing/")) return Share2;
+  return FileText;
+}
 
 function scoreDoc(doc: SearchDoc, terms: string[]): number {
   const title = doc.title.toLowerCase();
@@ -129,9 +138,9 @@ export function SearchCommand({
         className="top-[12%] max-w-xl translate-y-0 gap-0 overflow-hidden p-0"
         onKeyDown={handleKeyDown}
       >
-        <DialogTitle className="sr-only">Search documentation</DialogTitle>
+        <DialogTitle className="sr-only">Search</DialogTitle>
         <DialogDescription className="sr-only">
-          Search documentation by title, topic or content.
+          Search documentation, AI and digital marketing lessons by title, topic or content.
         </DialogDescription>
 
         <div className="flex h-12 items-center gap-3 border-b px-4">
@@ -143,7 +152,7 @@ export function SearchCommand({
               setQuery(event.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Search documentation..."
+            placeholder="Search docs, AI, marketing..."
             className="h-full w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             autoComplete="off"
             autoCorrect="off"
@@ -165,7 +174,7 @@ export function SearchCommand({
             <div className="px-4 py-10 text-center">
               <p className="text-sm font-medium">No results found</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Try different keywords like “admob”, “firebase” or “monetize”.
+                Try different keywords like “admob”, “prompt” or “seo”.
               </p>
             </div>
           ) : (
@@ -175,7 +184,9 @@ export function SearchCommand({
                   Suggestions
                 </p>
               )}
-              {visible.map((doc, index) => (
+              {visible.map((doc, index) => {
+                const Icon = resultIcon(doc.url);
+                return (
                 <button
                   key={doc.url}
                   id={`search-option-${index}`}
@@ -189,7 +200,7 @@ export function SearchCommand({
                     index === selectedIndex ? "bg-accent text-accent-foreground" : "",
                   )}
                 >
-                  <FileText className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium">{doc.title}</span>
                     <span className="mt-0.5 block truncate text-xs text-muted-foreground">
@@ -200,7 +211,8 @@ export function SearchCommand({
                     {doc.categoryName}
                   </span>
                 </button>
-              ))}
+                );
+              })}
             </>
           )}
         </div>
@@ -212,7 +224,7 @@ export function SearchCommand({
           <span>
             <kbd className="rounded border bg-background px-1 font-mono">↵</kbd> open
           </span>
-          <span className="ml-auto hidden sm:inline">{items.length} articles indexed</span>
+          <span className="ml-auto hidden sm:inline">{items.length} lessons indexed</span>
         </div>
       </DialogContent>
     </Dialog>

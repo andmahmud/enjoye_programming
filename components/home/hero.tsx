@@ -23,16 +23,20 @@ const CODE_LINES = [
 export function Hero() {
   return (
     <section className="relative overflow-hidden border-b">
+      <div className="hero-glow absolute inset-0" aria-hidden="true" />
       <div className="hero-grid absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto grid w-full max-w-screen-2xl items-center gap-14 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8 lg:py-28">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm">
-            <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 rounded-full border bg-background/80 px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur">
+            <span className="relative flex size-2" aria-hidden="true">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+            </span>
             Free · Practical · Project-based
           </span>
 
           <h1 className="mt-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl xl:text-6xl">
-            Learn. Build. <span className="text-primary">Earn.</span>
+            Learn. Build. <span className="text-brand-gradient">Earn.</span>
           </h1>
 
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
@@ -41,13 +45,13 @@ export function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button size="lg" asChild>
+            <Button size="lg" className="rounded-full px-6 shadow-md shadow-primary/20" asChild>
               <Link href="/ai">
                 Learn AI
                 <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
-            <Button size="lg" variant="outline" asChild>
+            <Button size="lg" variant="outline" className="rounded-full bg-background/70 px-6" asChild>
               <Link href="/digital-marketing">Learn Digital Marketing</Link>
             </Button>
           </div>
@@ -73,7 +77,8 @@ export function Hero() {
 
         {/* Developer-themed visual */}
         <div className="relative hidden lg:block" aria-hidden="true">
-          <div className="rounded-xl border bg-zinc-50 shadow-md dark:bg-[#0d1117]">
+          <div className="bg-brand-gradient absolute -inset-4 rounded-3xl opacity-15 blur-2xl" />
+          <div className="relative rounded-xl border bg-zinc-50 shadow-xl dark:bg-[#0d1117]">
             <div className="flex h-9 items-center justify-between border-b px-4 dark:border-b-white/10">
               <div className="flex items-center gap-1.5">
                 <span className="size-2.5 rounded-full bg-red-400/80" />

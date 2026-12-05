@@ -1,6 +1,7 @@
 import { BrainCircuit, Share2 } from "lucide-react";
 
 import { siteConfig } from "@/lib/site";
+import type { SearchDoc } from "@/lib/types";
 
 import { aiCategories1 } from "./data/ai-categories-1";
 import { aiCategories2 } from "./data/ai-categories-2";
@@ -245,3 +246,31 @@ export const curriculumNav = {
   digitalMarketing: { href: "/digital-marketing", label: "Digital Marketing" },
   programming: { href: "/programming", label: "Programming" },
 } as const;
+/** URL of a topic's details page (or its explicit `href` override). */
+export function getCurriculumTopicUrl(
+  section: CurriculumSection,
+  category: CurriculumCategory,
+  topic: CurriculumTopic,
+): string {
+  return topic.href ?? `/${section.slug}/${category.slug}/${topic.slug}`;
+}
+
+/** Search entries for every AI / Digital Marketing topic, in the same shape as docs. */
+export function buildCurriculumSearchIndex(): SearchDoc[] {
+  return curriculumSections.flatMap((section) =>
+    section.categories.flatMap((category) =>
+      category.topics.map((topic) => ({
+        title: topic.title,
+        description: topic.description,
+        categorySlug: category.slug,
+        categoryName: section.name,
+        url: getCurriculumTopicUrl(section, category, topic),
+        tags: [...topic.tags, category.name, section.name],
+        difficulty: topic.difficulty,
+        readingTime: Number.parseInt(topic.duration, 10) || 0,
+        headings: topic.lesson?.map((block) => block.heading) ?? [],
+        excerpt: (topic.lesson?.flatMap((block) => block.paragraphs).join(" ") ?? "").slice(0, 320),
+      })),
+    ),
+  );
+}

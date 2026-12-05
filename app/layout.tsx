@@ -4,6 +4,8 @@ import { Geist, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNavbar } from "@/components/site-navbar";
 import { ThemeProvider } from "@/components/theme-provider";
+import { buildAiToolsSearchIndex } from "@/lib/ai-tools";
+import { buildCurriculumSearchIndex } from "@/lib/curriculum";
 import { buildSearchIndex } from "@/lib/docs";
 import { siteConfig } from "@/lib/site";
 
@@ -84,7 +86,7 @@ const websiteJsonLd = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const searchIndex = buildSearchIndex();
+  const searchIndex = [...buildSearchIndex(), ...buildCurriculumSearchIndex(), ...buildAiToolsSearchIndex()];
 
   return (
     <html lang="en" suppressHydrationWarning className="h-full">
