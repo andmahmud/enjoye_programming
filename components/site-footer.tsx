@@ -10,6 +10,7 @@ import { siteConfig } from "@/lib/site";
 const productLinks = [
   { label: "Documentation", href: "/docs" },
   { label: "Tutorials", href: "/tutorials" },
+  { label: "Study AI", href: "/study-ai" },
   { label: "Tools", href: "/tools" },
   { label: "App Monetization", href: "/app-monetization" },
   { label: "About Me", href: "/about" },

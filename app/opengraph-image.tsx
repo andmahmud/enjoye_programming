@@ -26,23 +26,32 @@ export default function OpengraphImage() {
               width: 56,
               height: 56,
               borderRadius: 14,
-              backgroundColor: "#fafafa",
-              color: "#09090b",
+              backgroundImage: "linear-gradient(135deg, #6366f1, #8b5cf6)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 30,
-              fontWeight: 700,
             }}
           >
-            {">"}
+            <svg width="44" height="44" viewBox="0 0 32 32" fill="none">
+              <path
+                d="M10.5 10 5.5 16l5 6M21.5 10l5 6-5 6"
+                stroke="white"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M13.6 11.9c0-.8.9-1.3 1.6-.9l5.6 4.1c.6.4.6 1.3 0 1.8l-5.6 4.1c-.7.5-1.6 0-1.6-.9v-8.2Z"
+                fill="white"
+              />
+            </svg>
           </div>
           <div style={{ fontSize: 34, fontWeight: 700 }}>Enjoye Programming</div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 88, fontWeight: 800, letterSpacing: -2, lineHeight: 1.1 }}>
-            Learn. Build. Earn.
+          <div style={{ display: "flex", fontSize: 88, fontWeight: 800, letterSpacing: -2, lineHeight: 1.1 }}>
+            Learn. Build. <span style={{ color: "#a5b4fc", marginLeft: 22 }}>Earn.</span>
           </div>
           <div style={{ marginTop: 18, fontSize: 28, color: "#a1a1aa" }}>
             App development tutorials, documentation & monetization guides
@@ -50,7 +59,7 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", gap: 14 }}>
-          {["Flutter", "Firebase", "AdMob", "Play Store", "Monetization"].map((topic) => (
+          {["Flutter", "Firebase", "AI", "Digital Marketing", "Monetization"].map((topic) => (
             <div
               key={topic}
               style={{
